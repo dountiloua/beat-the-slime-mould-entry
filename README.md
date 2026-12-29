@@ -46,3 +46,10 @@ The run is deterministic and took about 43 s for all five cities.
 python entry.py city.json network.json
 python score.py        # from the kit, with this entry.py in the kit folder
 ```
+
+## Submission notes
+
+1. Practice score: 64.6
+2. How the recipe works: The recipe builds a short planar tour through all peaks, adds peak-to-peak chords until trips are direct enough, and bends backbone edges through dense uncovered areas. It then grows connected branches toward uncovered population up to a density-adaptive coverage target, and finishes by pruning redundant edges, adding Steiner junctions, sliding nodes to shorten track and trimming dead-end tips.
+3. Change that saved the most track: Adding Steiner Y-junctions and sliding non-peak nodes to shorten their incident track, together with trimming dead-end tips to the shortest length that still meets the coverage target.
+4. Where it may fail: It may fail in cities that are very spread out or low density, like Warsaw in practice (98.9), where the coverage target and branch growth can add more track than needed, or where the density-based target misses the real railway's coverage.
